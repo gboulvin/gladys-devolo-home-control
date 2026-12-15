@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
 ### Added
 
 - First version of the devolo Home Control integration: lights, plugs, dimmers, thermostats, shutters, motion, door/window, temperature, humidity and luminance sensors, power and energy, and battery level, read locally (polling, 10 to 300 s).
@@ -27,4 +29,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo code: demo devices, weather station, camera, demo widget and trigger.
 
-[Unreleased]: https://github.com/gboulvin/gladys-devolo-home-control/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-devolo-home-control/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-devolo-home-control/releases/tag/v1.1.0
