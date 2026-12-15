@@ -1,0 +1,60 @@
+[
+  {
+    "UID": "devolo.BinarySwitch:hdm:ZWave:CBC56091/2",
+    "properties": { "itemName": "Lamp plug", "state": 1 }
+  },
+  {
+    "UID": "devolo.Meter:hdm:ZWave:CBC56091/2#2",
+    "properties": { "itemName": "Lamp plug", "currentValue": 42.5, "totalValue": 12.3 }
+  },
+  {
+    "UID": "devolo.MultiLevelSwitch:hdm:ZWave:CBC56091/3",
+    "properties": { "itemName": "Dimmer", "switchType": "dimmer", "value": 60 }
+  },
+  {
+    "UID": "devolo.BinarySwitch:hdm:ZWave:CBC56091/3#1",
+    "properties": { "itemName": "Dimmer", "state": 0 }
+  },
+  {
+    "UID": "devolo.MultiLevelSwitch:hdm:ZWave:CBC56091/4",
+    "properties": {
+      "itemName": "Radiator",
+      "switchType": "temperature",
+      "targetValue": 19,
+      "min": 8,
+      "max": 24,
+      "batteryLevel": 80,
+      "batteryLow": false
+    }
+  },
+  {
+    "UID": "devolo.MultiLevelSensor:hdm:ZWave:CBC56091/4#1",
+    "properties": { "itemName": "Radiator", "sensorType": "temperature", "value": 20.5 }
+  },
+  {
+    "UID": "devolo.Blinds:hdm:ZWave:CBC56091/5",
+    "properties": { "itemName": "Living shutter", "position": 30 }
+  },
+  {
+    "UID": "devolo.BinarySensor:hdm:ZWave:CBC56091/6",
+    "properties": {
+      "itemName": "Hall motion",
+      "sensorType": "motion",
+      "state": 0,
+      "batteryLevel": 50
+    }
+  },
+  {
+    "UID": "devolo.MultiLevelSensor:hdm:ZWave:CBC56091/6#1",
+    "properties": { "itemName": "Hall motion", "sensorType": "light", "value": 35 }
+  },
+  {
+    "UID": "devolo.BinarySensor:hdm:ZWave:CBC56091/7",
+    "properties": { "itemName": "Front door", "sensorType": "door", "state": 0, "batteryLevel": 90 }
+  },
+  {
+    "UID": "devolo.MultiLevelSensor:hdm:ZWave:CBC56091/8",
+    "properties": { "itemName": "Humidity probe", "sensorType": "humidity", "value": 48 }
+  },
+  { "UID": "devolo.Unknown:nothing", "properties": {} }
+]

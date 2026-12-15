@@ -1,45 +1,55 @@
-// -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
-// -----------------------------------------------------------------------------
+// Integration configuration, filled in by the user from the manifest
+// `config_schema`. Defaults MUST stay consistent with the manifest ones
+// (checked by test/manifest.test.js).
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  // IP address or host name of the devolo Home Control central unit.
+  host: '',
+  // mydevolo account: used ONCE (cloud) to get the local access key of the
+  // central unit; every other call stays on the local network.
+  username: '',
+  password: '',
+  // Only needed when the mydevolo account holds several central units.
+  gateway_id: '',
+  // Seconds between two reads of the central unit.
+  poll_frequency: 30,
+  // Battery level (%) at or under which the "low battery" trigger fires.
+  battery_threshold: 15,
+};
+
+export const MIN_POLL_FREQUENCY = 10;
+export const MAX_POLL_FREQUENCY = 300;
+
+const clamp = (value, min, max, fallback) => {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return fallback;
+  return Math.min(max, Math.max(min, number));
 };
 
 /**
- * Merge the user config with the defaults.
+ * Merge the user config with the defaults and force the types.
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
+  const text = (key) => String(raw[key] ?? DEFAULT_CONFIG[key]).trim();
   return {
-    ...DEFAULT_CONFIG,
-    ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    host: text('host')
+      .replace(/^https?:\/\//, '')
+      .replace(/\/+$/, ''),
+    username: text('username'),
+    password: String(raw.password ?? ''),
+    gateway_id: text('gateway_id'),
+    poll_frequency: clamp(
+      raw.poll_frequency,
+      MIN_POLL_FREQUENCY,
+      MAX_POLL_FREQUENCY,
+      DEFAULT_CONFIG.poll_frequency,
+    ),
+    battery_threshold: clamp(raw.battery_threshold, 1, 99, DEFAULT_CONFIG.battery_threshold),
   };
+}
+
+/** True when the central unit can be reached: host and mydevolo account set. */
+export function isConfigured(config) {
+  return Boolean(config.host && config.username && config.password);
 }

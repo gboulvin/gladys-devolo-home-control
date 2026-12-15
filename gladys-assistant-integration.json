@@ -3,177 +3,476 @@
   "type": "device",
   "name": "devolo Home Control",
   "description": {
-    "en": "devolo Home Control (Z-Wave) hub: lights, plugs, thermostats, sensors, shutters",
-    "fr": "Intégration devolo Home Control pour Gladys Assistant.",
-    "de": "devolo Home Control-Integration für Gladys Assistant.",
-    "es": "Integración de devolo Home Control para Gladys Assistant."
+    "en": "devolo Home Control (Z-Wave): lights, plugs, thermostats, sensors and shutters",
+    "fr": "Pilotez devolo Home Control (Z-Wave) : lampes, prises, thermostats, capteurs, volets",
+    "de": "devolo Home Control (Z-Wave): Lampen, Steckdosen, Thermostate, Sensoren, Rollläden",
+    "es": "devolo Home Control (Z-Wave): luces, enchufes, termostatos, sensores y persianas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-devolo-home-control:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-devolo-home-control/main/cover.png",
   "categories": ["protocols"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the address of the central unit and your mydevolo account. The account is used once, to get the local access key; then everything stays on your network.",
+        "fr": "Saisissez l'adresse de la centrale et votre compte mydevolo. Le compte sert une fois, à récupérer la clé d'accès locale ; ensuite tout reste sur votre réseau.",
+        "de": "Geben Sie die Adresse der Zentrale und Ihr mydevolo-Konto ein. Das Konto wird einmal für den lokalen Zugangsschlüssel genutzt; danach bleibt alles in Ihrem Netzwerk.",
+        "es": "Indique la dirección de la central y su cuenta mydevolo. La cuenta se usa una vez para obtener la clave de acceso local; después todo queda en su red."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.mydevolo.com",
+          "label": {
+            "en": "mydevolo",
+            "fr": "mydevolo",
+            "de": "mydevolo",
+            "es": "mydevolo"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "host",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "Central unit address",
+        "fr": "Adresse de la centrale",
+        "de": "Adresse der Zentrale",
+        "es": "Dirección de la central"
+      },
+      "description": {
+        "en": "IP address or name of the central unit on your network.",
+        "fr": "Adresse IP ou nom de la centrale sur votre réseau.",
+        "de": "IP-Adresse oder Name der Zentrale in Ihrem Netzwerk.",
+        "es": "Dirección IP o nombre de la central en su red."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.20",
+        "fr": "ex. 192.168.1.20",
+        "de": "z. B. 192.168.1.20",
+        "es": "p. ej. 192.168.1.20"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "username",
+      "type": "string",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "label": {
+        "en": "mydevolo e-mail",
+        "fr": "E-mail mydevolo",
+        "de": "mydevolo-E-Mail",
+        "es": "Correo de mydevolo"
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      }
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "password",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "mydevolo password",
+        "fr": "Mot de passe mydevolo",
+        "de": "mydevolo-Passwort",
+        "es": "Contraseña de mydevolo"
+      }
+    },
+    {
+      "key": "gateway_id",
+      "type": "string",
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "label": {
+        "en": "Central unit id",
+        "fr": "Identifiant de la centrale",
+        "de": "Zentralen-ID",
+        "es": "Identificador de la central"
+      },
+      "description": {
+        "en": "Only if your account holds several central units.",
+        "fr": "Seulement si votre compte compte plusieurs centrales.",
+        "de": "Nur, wenn Ihr Konto mehrere Zentralen enthält.",
+        "es": "Solo si su cuenta tiene varias centrales."
+      },
+      "placeholder": {
+        "en": "optional",
+        "fr": "facultatif",
+        "de": "optional",
+        "es": "opcional"
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 30,
+      "min": 10,
+      "max": 300,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de lecture (s)",
+        "de": "Leseintervall (s)",
+        "es": "Intervalo de lectura (s)"
+      },
+      "description": {
+        "en": "How often the central unit is read, in seconds.",
+        "fr": "Fréquence de lecture de la centrale, en secondes.",
+        "de": "Wie oft die Zentrale gelesen wird, in Sekunden.",
+        "es": "Con qué frecuencia se lee la central, en segundos."
+      }
+    },
+    {
+      "key": "battery_threshold",
+      "type": "number",
+      "required": false,
+      "default": 15,
+      "min": 1,
+      "max": 99,
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de pile faible (%)",
+        "de": "Schwelle für schwache Batterie (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "Level at or under which the \"low battery\" trigger fires.",
+        "fr": "Niveau en dessous duquel le déclencheur « pile faible » part.",
+        "de": "Stand, bei dem der Auslöser „Batterie schwach“ ausgelöst wird.",
+        "es": "Nivel en el que se activa el disparador «batería baja»."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
       "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "label": {
+        "en": "Motion detected",
+        "fr": "Mouvement détecté",
+        "de": "Bewegung erkannt",
+        "es": "Movimiento detectado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A devolo motion sensor detected movement.",
+        "fr": "Un détecteur de mouvement devolo a détecté un mouvement.",
+        "de": "Ein devolo-Bewegungsmelder hat eine Bewegung erkannt.",
+        "es": "Un detector de movimiento devolo detectó movimiento."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Sensor",
+            "fr": "Détecteur",
+            "de": "Sensor",
+            "es": "Detector"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Sensor name",
+            "fr": "Nom du détecteur",
+            "de": "Sensorname",
+            "es": "Nombre del detector"
+          }
+        }
+      ]
+    },
+    {
+      "key": "opening_changed",
+      "label": {
+        "en": "Door or window changed",
+        "fr": "Porte ou fenêtre modifiée",
+        "de": "Tür oder Fenster geändert",
+        "es": "Puerta o ventana cambiada"
+      },
+      "description": {
+        "en": "A devolo door/window contact opened or closed.",
+        "fr": "Un contact de porte ou fenêtre devolo s'est ouvert ou fermé.",
+        "de": "Ein devolo-Tür-/Fensterkontakt wurde geöffnet oder geschlossen.",
+        "es": "Un contacto de puerta o ventana devolo se abrió o cerró."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Contact",
+            "fr": "Contact",
+            "de": "Kontakt",
+            "es": "Contacto"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "open",
+              "label": {
+                "en": "Open",
+                "fr": "Ouvert",
+                "de": "Offen",
+                "es": "Abierto"
+              }
+            },
+            {
+              "value": "closed",
+              "label": {
+                "en": "Closed",
+                "fr": "Fermé",
+                "de": "Geschlossen",
+                "es": "Cerrado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "device_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Contact name",
+            "fr": "Nom du contact",
+            "de": "Kontaktname",
+            "es": "Nombre del contacto"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
         }
       ]
-    }
-  ],
-  "scene_actions": [
+    },
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "battery_low",
+      "label": {
+        "en": "Low battery",
+        "fr": "Pile faible",
+        "de": "Batterie schwach",
+        "es": "Batería baja"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "A devolo device battery fell to the low threshold.",
+        "fr": "La pile d'un appareil devolo a atteint le seuil bas.",
+        "de": "Die Batterie eines devolo-Geräts hat die Schwelle erreicht.",
+        "es": "La batería de un dispositivo devolo llegó al umbral bajo."
+      },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de pile (%)",
+            "de": "Batteriestand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gateway_connection_lost",
+      "label": {
+        "en": "Central unit lost",
+        "fr": "Centrale injoignable",
+        "de": "Zentrale nicht erreichbar",
+        "es": "Central inalcanzable"
+      },
+      "description": {
+        "en": "The devolo central unit stopped answering.",
+        "fr": "La centrale devolo ne répond plus.",
+        "de": "Die devolo-Zentrale antwortet nicht mehr.",
+        "es": "La central devolo dejó de responder."
+      }
+    },
+    {
+      "key": "gateway_connection_restored",
+      "label": {
+        "en": "Central unit back",
+        "fr": "Centrale de nouveau joignable",
+        "de": "Zentrale wieder erreichbar",
+        "es": "Central de nuevo accesible"
+      },
+      "description": {
+        "en": "The devolo central unit answers again.",
+        "fr": "La centrale devolo répond de nouveau.",
+        "de": "Die devolo-Zentrale antwortet wieder.",
+        "es": "La central devolo vuelve a responder."
+      }
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "refresh_devices",
+      "label": {
+        "en": "Refresh the devolo devices",
+        "fr": "Rafraîchir les appareils devolo",
+        "de": "devolo-Geräte aktualisieren",
+        "es": "Actualizar los dispositivos devolo"
+      },
+      "description": {
+        "en": "Read the central unit now.",
+        "fr": "Lit la centrale immédiatement.",
+        "de": "Liest die Zentrale sofort.",
+        "es": "Lee la central de inmediato."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "device_count",
+          "type": "number",
+          "label": {
+            "en": "Devices found",
+            "fr": "Appareils trouvés",
+            "de": "Gefundene Geräte",
+            "es": "Dispositivos encontrados"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_thermostat",
+      "label": {
+        "en": "Set a devolo thermostat",
+        "fr": "Régler un thermostat devolo",
+        "de": "devolo-Thermostat einstellen",
+        "es": "Ajustar un termostato devolo"
+      },
+      "description": {
+        "en": "Set the target temperature of a thermostat.",
+        "fr": "Règle la température cible d'un thermostat.",
+        "de": "Stellt die Zieltemperatur eines Thermostats ein.",
+        "es": "Fija la temperatura objetivo de un termostato."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          },
           "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "required": true,
+          "min": 4,
+          "max": 28,
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature set (°C)",
+            "fr": "Température réglée (°C)",
+            "de": "Eingestellte Temperatur (°C)",
+            "es": "Temperatura fijada (°C)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "gateway_status",
+      "label": {
+        "en": "devolo central unit",
+        "fr": "Centrale devolo",
+        "de": "devolo-Zentrale",
+        "es": "Central devolo"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Connection, device count, last update and a refresh button.",
+        "fr": "Connexion, nombre d'appareils, dernière mise à jour et bouton de rafraîchissement.",
+        "de": "Verbindung, Geräteanzahl, letzte Aktualisierung und Aktualisieren-Taste.",
+        "es": "Conexión, número de dispositivos, última actualización y botón de actualizar."
+      },
+      "icon": "wifi",
+      "action_timeout_seconds": 30
     }
   ]
 }
