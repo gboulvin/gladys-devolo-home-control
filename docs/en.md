@@ -1,6 +1,6 @@
 # devolo Home Control
 
-devolo Home Control (Z-Wave) hub: lights, plugs, thermostats, sensors, shutters
+Control your devolo Home Control (Z-Wave) central unit from Gladys: lights, plugs, thermostats, sensors and shutters.
 
 ## Installation
 
@@ -10,11 +10,39 @@ devolo Home Control (Z-Wave) hub: lights, plugs, thermostats, sensors, shutters
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Central unit address**: IP address or name of the central unit on your network.
+- **mydevolo e-mail** and **password**: your mydevolo account. It is used once, over the Internet, to get the local access key of the central unit. Reading and commands then stay on your local network.
+- **Central unit id**: only if your account holds several central units.
+- **Refresh interval**: how often the central unit is read (10 to 300 seconds, 30 by default). There is no real-time push.
+- **Low battery threshold**: level at which the "low battery" trigger fires.
+
+Save, then use **Test the connection**.
+
+> The protocol with the central unit was written from the community library used by Home Assistant and has not been checked on a real central unit yet. Please report any problem.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Start a scan in Gladys: one Gladys device is created per devolo device, with the features it reports:
+
+| devolo device                | Gladys features                          |
+| ---------------------------- | ---------------------------------------- |
+| Plug, switch                 | on/off, power (W), energy (kWh)          |
+| Dimmer, light                | on/off, brightness                       |
+| Thermostat                   | target temperature, temperature, battery |
+| Shutter                      | position                                 |
+| Motion sensor                | motion, luminance, battery               |
+| Door/window contact          | opening, battery                         |
+| Temperature, humidity sensor | temperature, humidity                    |
+
+## Scenes and dashboards
+
+Triggers: **Motion detected**, **Door or window changed** (open or closed), **Low battery**, **Central unit lost** and **Central unit back**. They fire when the state changes, not on every read.
+
+Actions: **Refresh the devolo devices** (outputs the device count) and **Set a devolo thermostat** (device and temperature in degrees; the value is kept within the range of the thermostat).
+
+Widget **devolo central unit**: connection, number of devices, last update and a refresh button.
 
 ## Help
 
